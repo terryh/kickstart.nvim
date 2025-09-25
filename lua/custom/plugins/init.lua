@@ -2,4 +2,38 @@
 --  I promise not to create any merge conflicts in this directory :)
 --
 -- See the kickstart.nvim README for more information
-return {}
+return {
+  -- {
+  --   'catppuccin/nvim',
+  --   name = 'catppuccin',
+  --   priority = 1000,
+  --   config = function()
+  --     vim.cmd.colorscheme 'catppuccin'
+  --   end,
+  -- },
+  -- telescope could just travel buffer
+  -- {
+  --   'akinsho/bufferline.nvim',
+  --   version = '*',
+  --   dependencies = 'nvim-tree/nvim-web-devicons',
+  --   config = function()
+  --     require('bufferline').setup {}
+  --   end,
+  -- },
+  {
+    'github/copilot.vim',
+    name = 'copilot',
+    priority = 1000,
+  },
+  {
+    'olexsmir/gopher.nvim',
+    ft = 'go', -- Load only for Go filetypes
+    config = function()
+      require('gopher').setup() -- Initialize gopher.nvim
+    end,
+    requires = {
+      'nvim-treesitter/nvim-treesitter', -- gopher.nvim might depend on treesitter for syntax highlighting
+      -- Other dependencies if specified by gopher.nvim
+    },
+  },
+}
