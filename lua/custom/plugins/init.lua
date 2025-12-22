@@ -25,16 +25,25 @@ return {
     name = 'copilot',
     priority = 1000,
   },
+  -- {
+  --   'olexsmir/gopher.nvim',
+  --   ft = 'go', -- Load only for Go filetypes
+  --   config = function()
+  --     require('gopher').setup() -- Initialize gopher.nvim
+  --   end,
+  --   requires = {
+  --     'nvim-treesitter/nvim-treesitter', -- gopher.nvim might depend on treesitter for syntax highlighting
+  --     -- Other dependencies if specified by gopher.nvim
+  --   },
+  -- },
   {
-    'olexsmir/gopher.nvim',
-    ft = 'go', -- Load only for Go filetypes
+    "fatih/vim-go",
+    ft = "go", -- Optional: load the plugin only for Go file types
+    build = ":GoInstallBinaries", -- Optional: run this command after installation
     config = function()
-      require('gopher').setup() -- Initialize gopher.nvim
+    -- Your specific vim-go configuration options can go here (Lua or Vimscript)
+    vim.g.go_fmt_command = "gofmt" -- Example setting
     end,
-    requires = {
-      'nvim-treesitter/nvim-treesitter', -- gopher.nvim might depend on treesitter for syntax highlighting
-      -- Other dependencies if specified by gopher.nvim
-    },
   },
   -- {
   --   'OXY2DEV/markview.nvim',
