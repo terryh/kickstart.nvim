@@ -36,14 +36,33 @@ return {
   --     -- Other dependencies if specified by gopher.nvim
   --   },
   -- },
+  --
+  --
   {
-    "fatih/vim-go",
-    ft = "go", -- Optional: load the plugin only for Go file types
-    build = ":GoInstallBinaries", -- Optional: run this command after installation
-    config = function()
-    -- Your specific vim-go configuration options can go here (Lua or Vimscript)
-    vim.g.go_fmt_command = "gofmt" -- Example setting
+    "ray-x/go.nvim",
+       dependencies = {  -- optional packages
+         "ray-x/guihua.lua",
+         "neovim/nvim-lspconfig",
+         "nvim-treesitter/nvim-treesitter",
+       },
+      opts = function()
+        require("go").setup(opts)
+    	local format_sync_grp = vim.api.nvim_create_augroup("GoFormat", {})
+    	vim.api.nvim_create_autocmd("BufWritePre", {
+        pattern = "*.go",
+        callback = function()
+           require('go.format').goimports()
+        end,
+        group = format_sync_grp,
+      })
+      return {
+      -- lsp_keymaps = false,
+      -- other options
+      }
     end,
+    event = {"CmdlineEnter"},
+    ft = {"go", 'gomod'},
+    build = ':lua require("go.install").update_all_sync()' -- if you need to install/update all binaries
   },
   -- {
   --   'OXY2DEV/markview.nvim',
