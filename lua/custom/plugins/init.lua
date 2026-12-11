@@ -3,72 +3,14 @@
 --
 -- See the kickstart.nvim README for more information
 return {
-  -- {
-  --   'catppuccin/nvim',
-  --   name = 'catppuccin',
-  --   priority = 1000,
-  --   config = function()
-  --     vim.cmd.colorscheme 'catppuccin'
-  --   end,
-  -- },
-  -- telescope could just travel buffer
-  -- {
-  --   'akinsho/bufferline.nvim',
-  --   version = '*',
-  --   dependencies = 'nvim-tree/nvim-web-devicons',
-  --   config = function()
-  --     require('bufferline').setup {}
-  --   end,
-  -- },
   {
-    'github/copilot.vim',
-    name = 'copilot',
-    priority = 1000,
-  },
-  -- {
-  --   'olexsmir/gopher.nvim',
-  --   ft = 'go', -- Load only for Go filetypes
-  --   config = function()
-  --     require('gopher').setup() -- Initialize gopher.nvim
-  --   end,
-  --   requires = {
-  --     'nvim-treesitter/nvim-treesitter', -- gopher.nvim might depend on treesitter for syntax highlighting
-  --     -- Other dependencies if specified by gopher.nvim
-  --   },
-  -- },
-  --
-  --
-  {
-    "ray-x/go.nvim",
-       dependencies = {  -- optional packages
-         "ray-x/guihua.lua",
-         "neovim/nvim-lspconfig",
-         "nvim-treesitter/nvim-treesitter",
-       },
-      opts = function()
-        require("go").setup(opts)
-    	local format_sync_grp = vim.api.nvim_create_augroup("GoFormat", {})
-    	vim.api.nvim_create_autocmd("BufWritePre", {
-        pattern = "*.go",
-        callback = function()
-           require('go.format').goimports()
-        end,
-        group = format_sync_grp,
-      })
-      return {
-      -- lsp_keymaps = false,
-      -- other options
+    'kylechui/nvim-surround',
+    version = '^3.0.0', -- Use for stability; omit to use `main` branch for the latest features
+    event = 'VeryLazy',
+    config = function()
+      require('nvim-surround').setup {
+        -- Configuration here, or leave empty to use defaults
       }
     end,
-    event = {"CmdlineEnter"},
-    ft = {"go", 'gomod'},
-    build = ':lua require("go.install").update_all_sync()' -- if you need to install/update all binaries
   },
-  -- {
-  --   'OXY2DEV/markview.nvim',
-  --   lazy = false,
-
-  --   -- Completion for `blink.cmp`
-  --   -- dependencies = { "saghen/blink.cmp" },
-  -- },
 }
